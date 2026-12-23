@@ -15,7 +15,7 @@ Userscript для скачивания аниме прямо с Kodik-плеер
 ## Установка
 
 1. Установите [Violentmonkey](https://violentmonkey.github.io/) или [Tampermonkey](https://www.tampermonkey.net/).
-2. Откройте `kodik-downloader.user.js` и нажмите «Установить» (или перетащите файл в менеджер скриптов).
+2. Откройте [`kodik-downloader.user.js`](https://raw.githubusercontent.com/quonaro/kodik-downloader/master/kodik-downloader.user.js) и нажмите «Установить» (или перетащите файл в менеджер скриптов).
 
 ## Использование
 
