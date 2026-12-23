@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      1.7.0
+// @version      1.8.0
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Работает на любом сайте, умеет отмену и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -152,8 +152,10 @@
           <button id="kd-cur" style="flex:1;background:#2b2b2b;color:#eee;border:1px solid #444;border-radius:4px;padding:4px 6px;cursor:pointer">Текущая серия</button>
           <button id="kd-all" style="flex:1;background:#2b2b2b;color:#eee;border:1px solid #444;border-radius:4px;padding:4px 6px;cursor:pointer">Все серии…</button>
         </div>
-        <button id="kd-cancel" style="display:none;width:100%;margin-top:6px;background:#5a1f1f;color:#eee;border:1px solid #7a2b2b;border-radius:4px;padding:4px 6px;cursor:pointer">Отменить</button>
-        <div id="kd-progress" style="opacity:.75;margin-top:6px;white-space:pre-line"></div>
+        <div style="display:flex;gap:6px;align-items:flex-start;margin-top:6px">
+          <div id="kd-progress" style="flex:1;opacity:.75;white-space:pre-line"></div>
+          <button id="kd-cancel" style="display:none;flex:none;background:#5a1f1f;color:#eee;border:1px solid #7a2b2b;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer">Отменить</button>
+        </div>
       </div>`;
 
     root.append(panel);
