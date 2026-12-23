@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      2.1.0
+// @version      2.2.0
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Отмена и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -284,7 +284,12 @@
       background:rgba(16,16,22,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
       border-left:1px solid rgba(255,255,255,.08);box-shadow:-8px 0 30px rgba(0,0,0,.45)}
     #kd-panel h1{font-size:14px;font-weight:600;margin:0;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
-    #kd-panel .kd-dot{width:6px;height:6px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 8px #8b5cf6}
+    #kd-panel .kd-logo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+      background:linear-gradient(135deg,#6d5efc,#8b5cf6);box-shadow:0 0 12px rgba(139,92,246,.45)}
+    #kd-panel .kd-logo svg{width:13px;height:13px}
+    #kd-panel svg{width:13px;height:13px;flex:none}
+    #kd-panel .kd-label{display:flex;align-items:center;gap:5px}
+    #kd-panel .kd-label svg{width:11px;height:11px;opacity:.7}
     #kd-info{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:10px;
       padding:10px;font-size:11.5px;color:#a8a8b8;line-height:1.5}
     #kd-info b{color:#e8e8ee;font-weight:600}
@@ -293,8 +298,8 @@
       border:1px solid rgba(255,255,255,.1);font:inherit;outline:none}
     .kd-select:focus{border-color:#8b5cf6}
     .kd-row{display:flex;gap:8px}
-    .kd-btn{flex:1;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.1);
-      background:rgba(255,255,255,.06);color:#e8e8ee;font:inherit;cursor:pointer;transition:.15s}
+    .kd-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;
+      border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#e8e8ee;font:inherit;cursor:pointer;transition:.15s}
     .kd-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
     .kd-btn.primary{background:linear-gradient(135deg,#6d5efc,#8b5cf6);border-color:transparent}
     .kd-btn.primary:hover{filter:brightness(1.1)}
@@ -302,7 +307,7 @@
     #kd-progress{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#a8a8b8}
     #kd-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:none}
     #kd-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6d5efc,#8b5cf6);transition:width .25s}
-    #kd-cancel{align-self:flex-start;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,80,80,.35);
+    #kd-cancel{align-self:flex-start;display:none;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,80,80,.35);
       background:rgba(255,60,60,.12);color:#ff9a9a;cursor:pointer;font:inherit;display:none}
     #kd-cancel:hover{background:rgba(255,60,60,.2)}
   `;
@@ -332,21 +337,21 @@
     const panel = document.createElement('div');
     panel.id = 'kd-panel';
     panel.innerHTML = `
-      <h1><span class="kd-dot"></span>Kodik Downloader</h1>
+      <h1><span class="kd-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>Kodik Downloader</h1>
       <div id="kd-info"></div>
       <div>
-        <div class="kd-label">Качество</div>
+        <div class="kd-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>Качество</div>
         <select id="kd-q" class="kd-select"><option value="auto">Максимум</option></select>
       </div>
       <div class="kd-row">
-        <button id="kd-cur" class="kd-btn primary">Текущая серия</button>
-        <button id="kd-all" class="kd-btn">Все серии…</button>
+        <button id="kd-cur" class="kd-btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Текущая серия</button>
+        <button id="kd-all" class="kd-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>Все серии…</button>
       </div>
       <div id="kd-progress">
         <div id="kd-bar"><i></i></div>
         <div id="kd-text"></div>
       </div>
-      <button id="kd-cancel">Отменить</button>`;
+      <button id="kd-cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Отменить</button>`;
 
     root.append(panel);
     document.body.appendChild(root);
