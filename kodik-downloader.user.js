@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      1.6.0
+// @version      1.7.0
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Работает на любом сайте, умеет отмену и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -163,6 +163,8 @@
     const qSel = panel.querySelector('#kd-q');
     const progress = panel.querySelector('#kd-progress');
     const cancelBtn = panel.querySelector('#kd-cancel');
+    const curBtn = panel.querySelector('#kd-cur');
+    const allBtn = panel.querySelector('#kd-all');
 
     // качество берём из самого плеера: пункты меню вида «720p HD»
     const scanPlayerQualities = () => {
@@ -269,6 +271,8 @@
 
       job = { cancelled: false, controller: new AbortController() };
       cancelBtn.style.display = 'block';
+      curBtn.disabled = true;
+      allBtn.disabled = true;
 
       try {
         const { url, quality: q } = await getStreamUrl(opt.dataset.hash, opt.dataset.id, quality);
@@ -331,6 +335,8 @@
       } finally {
         job = null;
         cancelBtn.style.display = 'none';
+        curBtn.disabled = false;
+        allBtn.disabled = false;
       }
     }
 
