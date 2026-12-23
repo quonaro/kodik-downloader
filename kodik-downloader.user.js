@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      2.2.1
+// @version      2.2.2
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Отмена и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -294,8 +294,9 @@
       border:1px solid rgba(255,255,255,.1);font:inherit;outline:none}
     .kd-select:focus{border-color:#22d3ee}
     .kd-row{display:flex;gap:8px}
-    .kd-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:9px;
-      border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#e8e8ee;font:inherit;cursor:pointer;transition:.15s}
+    .kd-btn{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px;border-radius:9px;
+      border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#e8e8ee;font:inherit;font-size:11.5px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:.15s}
     .kd-btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
     .kd-btn.primary{background:linear-gradient(135deg,#a3e635,#22d3ee);border-color:transparent;color:#0b1210;font-weight:600}
     .kd-btn.primary:hover{filter:brightness(1.1)}
