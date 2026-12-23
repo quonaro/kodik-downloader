@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      1.8.1
+// @version      1.9.0
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Работает на любом сайте, умеет отмену и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -132,15 +132,16 @@
     const root = document.createElement('div');
     root.id = 'kd-userscript';
     root.style.cssText =
-      'position:fixed;z-index:2147483647;right:8px;top:8px;font:12px/1.35 system-ui,sans-serif;color:#eee;';
+      'position:fixed;z-index:2147483647;right:0;top:0;bottom:0;width:280px;max-width:85vw;' +
+      'font:12px/1.35 system-ui,sans-serif;color:#eee;';
 
     const panel = document.createElement('div');
     panel.style.cssText =
-      'min-width:230px;background:rgba(20,20,20,.94);border:1px solid #333;' +
-      'border-radius:8px;padding:8px;box-shadow:0 4px 16px rgba(0,0,0,.5);';
+      'box-sizing:border-box;height:100%;width:100%;overflow-y:auto;background:rgba(18,18,18,.96);' +
+      'border-left:1px solid #333;box-shadow:-4px 0 16px rgba(0,0,0,.5);padding:10px;';
 
     panel.innerHTML = `
-      <div style="font-weight:600;margin-bottom:6px">Kodik Downloader</div>
+      <div style="font-weight:600;margin-bottom:10px;font-size:13px">Kodik Downloader</div>
       <div id="kd-body">
         <div id="kd-info" style="opacity:.75;margin-bottom:6px"></div>
         <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px">Качество
@@ -395,8 +396,7 @@
     if (!document.body) return setTimeout(boot, 1000);
 
     if (isKodikFrame()) {
-      if (document.querySelector('.serial-panel, .player_box, #kodik_player')) ensureUI();
-      else setTimeout(boot, 1000); // плеер ещё грузится
+      ensureUI(); // интерфейс показываем сразу, данные подтянутся по мере загрузки плеера
       return;
     }
 
