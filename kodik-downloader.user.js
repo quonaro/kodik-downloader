@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      2.2.2
+// @version      2.3.0
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Отмена и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -304,9 +304,12 @@
     #kd-progress{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#a8a8b8}
     #kd-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:none}
     #kd-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#22d3ee);transition:width .25s}
-    #kd-cancel{align-self:flex-start;display:none;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,80,80,.35);
-      background:rgba(255,60,60,.12);color:#ff9a9a;cursor:pointer;font:inherit;display:none}
-    #kd-cancel:hover{background:rgba(255,60,60,.2)}
+    .kd-line{display:flex;align-items:center;gap:8px}
+    #kd-text{flex:1;min-width:0}
+    #kd-cancel{flex:none;display:none;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border-radius:50%;
+      border:1px solid rgba(255,80,80,.35);background:rgba(255,60,60,.12);color:#ff9a9a;cursor:pointer;transition:.15s}
+    #kd-cancel:hover{background:rgba(255,60,60,.25)}
+    #kd-cancel svg{width:10px;height:10px}
   `;
 
   const updateQualityOptions = (qSel, list, current) => {
@@ -345,9 +348,11 @@
       </div>
       <div id="kd-progress">
         <div id="kd-bar"><i></i></div>
-        <div id="kd-text"></div>
-      </div>
-      <button id="kd-cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Отменить</button>`;
+        <div class="kd-line">
+          <div id="kd-text"></div>
+          <button id="kd-cancel" title="Отменить скачивание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+      </div>`;
 
     root.append(panel);
     document.body.appendChild(root);
@@ -413,7 +418,7 @@
 
     const run = async (fn) => {
       curBtn.disabled = allBtn.disabled = true;
-      cancelBtn.style.display = 'block';
+      cancelBtn.style.display = 'flex';
       try {
         await fn();
       } catch (e) {
