@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kodik Downloader
 // @namespace    https://github.com/quonaro/kodik-downloader
-// @version      1.8.0
+// @version      1.8.1
 // @description  Кнопка скачивания для Kodik-плеера: HLS-серии сохраняются в .ts (max доступное качество, выбранная озвучка). Работает на любом сайте, умеет отмену и продолжение после прерывания.
 // @author       quonaro
 // @match        *://*/*
@@ -283,7 +283,7 @@
         const segs = manifest.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => new URL(l, base).href);
         if (!segs.length) throw new Error('пустой манифест');
 
-        const prefix = `e${opt.dataset.id}-${q}-`;
+        const prefix = `e${opt.dataset.id}-${sanitize(currentTranslation())}-${q}-`;
         const parts = new Array(segs.length);
         let done = 0, next = 0;
 
